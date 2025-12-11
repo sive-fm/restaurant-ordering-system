@@ -1,0 +1,13 @@
+﻿<h2>Login</h2>
+<form method="post">
+    <label>Username:</label>
+    <input type="text" name="Username" required /><br />
+    <label>Password:</label>
+    <input type="password" name="Password" required /><br />
+    <button type="submit">Login</button>
+</form>
+<a href="/Account/Register">Don't have an account? Register</a>
+@if (ViewData.ModelState[""]?.Errors.Count > 0)
+{
+    <p style="color:red">@ViewData.ModelState[""].Errors[0].ErrorMessage</p>
+}

@@ -1,0 +1,143 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold text-danger" href="@Url.Action("Index", "Home")" style="font-size: 1.5rem; white-space: nowrap;">
+            Pizza Delight 🍕
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" href="@Url.Action("Menu", "Order")">Menu</a>
+                </li>
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#">Hello, @User.Identity.Name</a>
+                    </li>
+                    <li class="nav-item">
+                        <form method="post" action="@Url.Action("Logout", "Account")" class="d-inline">
+                            <button type="submit" class="btn btn-outline-danger btn-sm ms-2">Logout</button>
+                        </form>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="@Url.Action("Cart", "Order")">Cart</a>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="@Url.Action("Login", "Account")">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="@Url.Action("Register", "Account")">Register</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="text-center my-5 px-3">
+    <h1 class="display-4 fw-bold text-danger">Welcome to Pizza Delight 🍕</h1>
+    <p class="lead text-muted mb-4">Delicious, fresh, and made-to-order pizzas delivered hot to your door!</p>
+
+    <!-- Hero button (always Order Now) -->
+    <a href="@Url.Action("Menu", "Order")" class="btn btn-danger btn-lg px-5 py-3 order-btn w-100 w-md-auto">Order Now</a>
+</div>
+
+<!-- Best Sellers Section -->
+<section class="mt-5 px-2">
+    <h2 class="text-center mb-4 fw-semibold">Our Best Sellers</h2>
+    <div class="row text-center">
+
+        <div class="col-12 col-md-4 mb-4">
+            <div class="card border-0 shadow-sm pizza-card">
+                <img src="/images/BBQChicken.jpg" class="card-img-top img-fluid" alt="BBQ Chicken Pizza" />
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">BBQ Chicken</h5>
+                    <p class="text-muted">Smoky BBQ sauce, grilled chicken, and melted cheese.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4 mb-4">
+            <div class="card border-0 shadow-sm pizza-card">
+                <img src="/images/margherita.jpg" class="card-img-top img-fluid" alt="Mushroom Pizza" />
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Mushroom</h5>
+                    <p class="text-muted">Savor the rich, bold taste of mushrooms done right.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4 mb-4">
+            <div class="card border-0 shadow-sm pizza-card">
+                <img src="images/pepperoni.jpg" class="card-img-top img-fluid" alt="Pepperoni Pizza" />
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Pepperoni</h5>
+                    <p class="text-muted">Classic pepperoni with melted mozzarella and tomato sauce.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="text-center mt-5 py-5 bg-light rounded shadow-sm px-3">
+    <h2 class="fw-bold mb-3">Craving a Slice?</h2>
+    <p class="lead mb-4 text-muted">Order online and get your favorite pizza in minutes!</p>
+
+    <!-- Bottom CTA Button -->
+    @if (User.Identity.IsAuthenticated)
+    {
+        <a href="@Url.Action("Menu", "Order")" class="btn btn-outline-danger btn-lg px-5 py-3 order-btn w-100 w-md-auto">Order Now</a>
+    }
+    else
+    {
+        <a href="@Url.Action("Login", "Account")" class="btn btn-outline-danger btn-lg px-5 py-3 order-btn w-100 w-md-auto">Login / Sign In</a>
+    }
+</section>
+
+<!-- Razor-safe styles -->
+<style>
+    /* Hover effect for pizza cards */
+    .pizza-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Hover effect for buttons */
+    .order-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Responsive padding and button sizing */
+    @@media (max-width: 768px) {
+        .px-3 {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+        }
+
+        .btn-lg {
+            font-size: 1.25rem;
+            padding: 1rem 1.5rem;
+        }
+    }
+</style>

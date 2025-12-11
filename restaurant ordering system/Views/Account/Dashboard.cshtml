@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Welcome, @ViewBag.Username!</h2>
+<p>You are now logged in.</p>
+
+<!-- Navigation buttons using tag helpers -->
+<nav style="margin-top:20px;">
+    <a asp-controller="Order" asp-action="Menu" class="btn btn-primary" style="margin-right:10px;">Order Pizza</a>
+    <a asp-controller="Order" asp-action="MyOrders" class="btn btn-info" style="margin-right:10px;">View My Orders</a>
+    <a asp-controller="Account" asp-action="Logout" class="btn btn-danger">Logout</a>
+</nav>
